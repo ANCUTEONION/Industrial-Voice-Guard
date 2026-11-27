@@ -1,0 +1,30 @@
+Industrial-Voice-Guard
+Copyright 2026 Industrial-Voice-Guard Contributors
+
+This product is licensed under the Apache License, Version 2.0.
+It integrates and interfaces with the following third-party open-source
+libraries and pretrained models (none of the model weight binaries are
+redistributed in this repository; users obtain them from upstream sources
+under their respective licenses):
+
+1. ASR & Speech Models (Downloaded Externally)
+   - SenseVoice-Small (FunAudioLLM / Alibaba DAMO Academy) — Apache-2.0
+   - Paraformer-Large & ct-punc (FunASR / Alibaba DAMO Academy) — MIT / Apache-2.0
+   - OpenAI Whisper (OpenAI) — MIT
+   - Qwen2.5-1.5B-Instruct (Alibaba Qwen Team, optional local LLM post-processing) — Apache-2.0
+
+2. Core Runtime & Industrial Protocol Dependencies
+   - asyncua (OPC UA Python client/server) — LGPL-3.0 (dynamically imported)
+   - PySide6 / Qt for Python (Desktop GUI console) — LGPL-3.0 (dynamically linked/imported)
+   - Gradio (Optional Web UI) — Apache-2.0
+   - faster-whisper / CTranslate2 — MIT
+   - sherpa-onnx / ONNX Runtime — Apache-2.0 / MIT
+   - llama-cpp-python — MIT
+   - PyTorch / Torchaudio — BSD-3-Clause
+   - HuggingFace Transformers / PEFT / Accelerate / Datasets — Apache-2.0
+   - PyYAML / jiwer / cn2an / sounddevice / tqdm — MIT / Apache-2.0 / BSD
+
+Note on LGPL-3.0 Dependencies:
+PySide6 and asyncua are declared as external runtime dependencies installed
+via pip/conda and dynamically imported at runtime, allowing end users to
+replace or upgrade these libraries independently in compliance with LGPL-3.0.
