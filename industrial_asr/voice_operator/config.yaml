@@ -1,0 +1,180 @@
+# ============================================================================
+# Industrial-Voice-Guard — Runtime & OPC UA Safety Configuration
+#
+# Switching between the built-in Mock PLC Server and a real industrial PLC
+# only requires updating `opcua.endpoint` (and `opcua.namespace_uri` if your
+# server registers a custom namespace).
+# ============================================================================
+
+opcua:
+  # Local built-in mock PLC default: opc.tcp://127.0.0.1:4840
+  # Field PLC example:              opc.tcp://<plc-host-ip>:4840
+  endpoint: "opc.tcp://127.0.0.1:4840"
+
+  # OPC UA namespace URI resolved dynamically at connect time (never hardcoded by index)
+  namespace_uri: "urn:industrial-voice-guard:opcua:v1"
+
+  # Security settings ("None" for local simulation; enable SignAndEncrypt in field deployments)
+  security_policy: "None"
+  security_mode: "None"
+
+  # Network & command execution timeouts (seconds)
+  connect_timeout_s: 5.0
+  result_timeout_s: 2.0
+
+
+# ---------------------------------------------------------------------------
+# Safety policy defaults (overridden by OPC UA Capabilities nodes when available)
+# ---------------------------------------------------------------------------
+safety:
+  # Speed setpoint >= this percentage requires explicit two-round confirmation
+  confirm_speed_percent: 80
+
+  # Allowed motor speed setpoint bounds (%)
+  min_speed_percent: 10
+  max_speed_percent: 100
+
+  # Maximum tolerated status age before data is treated as stale/untrustworthy (ms)
+  stale_data_ms: 2000
+
+  # Pending confirmation expiration window (seconds)
+  confirmation_timeout_s: 30
+
+  # Default jog direction/speed when omitted from spoken utterance
+  jog_defaults:
+    direction: 0
+    speed_percent: 10
+
+  # Restrict JogReverse to manual mode with an active resettable jam fault
+  jog_reverse_requires_jam: true
+
+
+# ---------------------------------------------------------------------------
+# Text-to-speech 3-tier resilient playback settings
+# Tier 1: isolated subprocess SAPI -> Tier 2: bounded in-proc SAPI -> Tier 3: cached WAV
+# ---------------------------------------------------------------------------
+tts:
+  cache_enabled: true
+  cache_dir: tts_cache
+  fallback_wav: repeat_unclear.wav
+  # Optional Windows audio output device index or case-insensitive name fragment
+  output_device: null
+  output_device_name: null
+
+
+# ---------------------------------------------------------------------------
+# Automatic Speech Recognition (ASR) runtime settings
+# ---------------------------------------------------------------------------
+asr:
+  ptt:
+    # Supports manual stop, trailing silence auto-stop, and no-speech safety timeout
+    silence_seconds: 1.2
+    no_speech_timeout_seconds: 10.0
+
+  # Minimum confidence required before intent parsing (Gate 1 safety threshold)
+  confidence_threshold: 0.75
+
+  # Trigger mode: ptt (push-to-talk) | wakeword | continuous
+  trigger_mode: "ptt"
+  wake_word: "小助手"
+
+  # Execution mode: local (in-process) | remote (isolated ASR sidecar via HTTP)
+  mode: "local"
+  remote:
+    host: "127.0.0.1"
+    port: 27015
+    request_timeout_s: 60
+    startup_timeout_s: 180
+    python_exe: "../../runtime/python/python.exe"
+    service_script: "../../runtime/asr_server.py"
+    config: null
+    extra_args: []
+
+  # ASR backend: sensevoice | whisper | paraformer | onnx
+  backend: sensevoice
+  model: outputs/models/funasr/sensevoice-industrial-finetune
+  checkpoint: model.pt.best
+  device: cuda:0
+  ncpu: 1
+  use_itn: true
+  input_device: null
+  input_device_name: null
+  # Estimate token/utterance confidence from SenseVoice CTC posteriors
+  ctc_confidence: true
+  ctc_max_elements: 8000000
+  language: zh
+  # Retry unmatched utterances in English using the same local model
+  english_fallback: true
+  english_fallback_language: en
+
+
+# ---------------------------------------------------------------------------
+# Externalized command lexicon (hot-extensible without retraining ASR)
+# ---------------------------------------------------------------------------
+terms:
+  启动自动循环: [启动自动循环, 开始自动循环, "启动 auto cycle", "开始 auto cycle", "auto cycle start", "start auto cycle"]
+  停止自动循环: [停止自动循环, 结束自动循环, "停止 auto cycle", "结束 auto cycle", "auto cycle stop", "stop auto cycle"]
+  暂停自动循环: [暂停自动循环, 暂停循环, 暂停, "暂停 auto cycle", "auto cycle pause", "pause auto cycle"]
+  恢复自动循环: [恢复自动循环, 继续循环, 恢复, "恢复 auto cycle", "auto cycle resume", "resume auto cycle"]
+  快速停车: [快速停车, 紧急停车, 赶紧停, quickstop, "quick stop"]
+  确认报警: [确认报警, 报警确认, 知道了, 我知道了, acknowledge, "acknowledge alarm", ack]
+  反向点动: [反向点动, 反转点动, "jog reverse"]
+  复位: [复位, 重置, 清除故障, 消警, 复卫, reset, "reset alarm"]
+  调速: [调速, 转速, 速度, 调整转速, speed, "set speed", "speed setpoint", 频率]
+  相对调速: [相对调速, 增加转速, 减少转速, 加速, 降速, "increase speed", "decrease speed", "speed up", "slow down", "speed delta"]
+  调整加减速时间: [调整加减速时间, 调整加减速, 加速时间, 减速时间, "adjust ramp", ramp, "acceleration time", "deceleration time"]
+  定长移动: [定长移动, 移动到下一个传感器, 移动到出料口, 走一个节距, "index move", "move to next sensor", "move to outfeed", "move one pitch"]
+  换向: [换向, 万象, 幻象, 反转, 正转, 改方向, direction, "change direction", "reverse direction", "forward direction"]
+  点动: [点动, 寸动, 微动, jog, "jog forward"]
+  停止: [停止, 停机, 停下, 停车, 停一下, stop, "stop motor"]
+  启动: [启动, 开机, 开始, 跑起来, 转起来, 开动, start, "start motor"]
+
+# Negation keywords (Gate 2: immediately reject without side effects)
+negations: [不要, 别, 不用, 取消, 先不, 暂时不, 不是, 没说, 停止执行, 算了, 不准, 禁止]
+
+# ---------------------------------------------------------------------------
+# Homophone & bilingual ASR misrecognition correction dictionary
+# Applied prior to intent parsing; original text is preserved in audit logs.
+# ---------------------------------------------------------------------------
+asr_homophones:
+  启动自动循环: ["启动 autocyclo", "启动 autooCo", "启动Acycle", "启动orcyclo"]
+  换向: [万象, 幻象, 幻想]
+  复位: [复卫, 部位]
+  消警: [萧景]
+  点动: [电动]
+  微动: [会动]
+  恢复: [婚复]
+  加速: [家速]
+  定长移动: [定常移动]
+  反转点动: [反转电动]
+  相对调速: [相对条速]
+  移动到出料口: [移动倒出料口, 移动倒冲料口]
+  "auto cycle start": ["AutoCcle start", "AutoCe start", "Autocycle start"]
+  "auto cycle stop": [AutoCcletop, "Autocycle stop", AutoCycletop, AutoCcletoptop, AutoCetop]
+  "auto cycle pause": ["AutoCe pause", AutoCyclePs, AutocyclePs, AutocyclclePs, "Autocyclcle P", "AutoCcle P", AutoCcleP, "Autcycle P"]
+  "auto cycle resume": [AutoCeRese, AutoCyeRese, "Autocycle resume"]
+  reset: [Reet, "ReSe alarmm", "ResSe alarm"]
+  "reset alarm": ["ReSe alarmm", "ResSe alarm"]
+  "set speed": ["Set Sp", "SetSp"]
+  六十: ["6十"]
+  milliseconds: [miseconds, millconds]
+  "next sensor": [NextSor]
+  timeout: ["time out"]
+  "index move": [InMove, IndMove]
+  "quick stop": [Quicktop, Qutop]
+  resume: [Resum]
+  "暂停自动循环": ["暂停Acycle"]
+  "恢复自动循环": ["Resue may自动循环", "Resue may 自动循环", "Resuee A自动循环", "Resuee A 自动循环"]
+  "把 speed": [把Sed]
+  "增加 speed": [增加Sed, 增加speak, "增加Spak"]
+  acceleration: [SeidAelation]
+  deceleration: [Deeleration]
+  direction: [Diction]
+  "jog reverse": [JogRe]
+  speed: [Sak]
+
+# Strict confirmation whitelist (Gate 6: ambiguous replies never confirm)
+confirmations: [确认, 确定, 是的, 对, 执行, 可以, 好的, 同意]
+
+# Explicit cancellation keywords during confirmation round
+cancellations: [取消, 不要, 算了, 不执行, 撤销]
