@@ -1,0 +1,73 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "industrial-voice-guard"
+version = "1.0.0"
+description = "Lightweight Industrial ASR Pipeline and Safety-Gated OPC UA Voice Operator"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+keywords = ["industrial-asr", "voice-control", "opc-ua", "safety-gate", "sensevoice", "whisper", "pyside6"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Manufacturing",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "asyncua>=1.0.6",
+    "cn2an>=0.5.22",
+    "pyyaml>=6.0.1",
+    "numpy>=1.24.0",
+    "tqdm>=4.66.0",
+    "jiwer>=3.0.4",
+    "opencc-python-reimplemented>=0.1.7",
+]
+
+[project.optional-dependencies]
+ui = [
+    "PySide6>=6.5,<6.8",
+    "gradio>=5.0,<6.0",
+    "sounddevice>=0.4.6",
+    "pyttsx3>=2.90",
+]
+infer = [
+    "openai-whisper",
+    "faster-whisper",
+    "ctranslate2",
+    "funasr>=1.1.0",
+    "sherpa-onnx>=1.10.0",
+    "onnxruntime>=1.17.0",
+]
+llm = [
+    "llama-cpp-python>=0.3.2",
+]
+train = [
+    "transformers>=4.41.0,<5.0.0",
+    "datasets[audio]>=2.19.0,<3.0.0",
+    "accelerate>=0.30.0",
+    "peft>=0.11.0,<0.14.0",
+    "evaluate>=0.4.2",
+    "soundfile>=0.12.1",
+    "librosa>=0.10.2",
+    "funasr>=1.1.0",
+    "modelscope>=1.15.0",
+    "tensorboardX>=2.6.0",
+]
+dev = [
+    "pytest>=8.0.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["industrial_asr*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

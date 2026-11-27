@@ -1,0 +1,19 @@
+openai-whisper
+faster-whisper
+ctranslate2
+jiwer>=3.0.4
+pyyaml>=6.0.1
+tqdm>=4.66.0
+opencc-python-reimplemented>=0.1.7
+asyncua>=1.0.6
+cn2an>=0.5.22
+gradio>=5.0,<6.0
+pyttsx3>=2.90
+sounddevice>=0.4.6
+
+# 可选 ASR 后端依赖 (按需安装)
+funasr>=1.1.0
+sherpa-onnx>=1.10.0
+
+# 可选 LLM 后处理依赖 (按需安装)
+llama-cpp-python>=0.3.2

@@ -1,0 +1,15 @@
+transformers>=4.41.0,<5.0.0
+datasets[audio]>=2.19.0,<3.0.0
+accelerate>=0.30.0
+peft>=0.11.0,<0.14.0
+evaluate>=0.4.2
+soundfile>=0.12.1
+librosa>=0.10.2
+jiwer>=3.0.4
+pyyaml>=6.0.1
+tqdm>=4.66.0
+opencc-python-reimplemented>=0.1.7
+pypdf>=4.0.0
+funasr>=1.1.0
+modelscope>=1.15.0
+tensorboardX>=2.6.0

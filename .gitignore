@@ -1,0 +1,59 @@
+# Python caches & packaging
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.pytest_tmp/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Virtual environments
+.venv/
+venv/
+env/
+node_modules/
+
+# IDE & local editor state
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local AI / secret files
+.claude/
+.codex/
+.codex-home/
+.ace-tool/
+.env
+*.key
+*.pem
+.minimax_key
+
+# Datasets, checkpoints, and runtime outputs
+data/*
+!data/terms/
+outputs/
+models/
+wandb/
+runs/
+logs/
+voice_datasets/
+configs/funasr_training_runtime/
+tts_cache/_dynamic/
+*.log
+records.jsonl
+
+# Model weights & archives
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.onnx
+*.gguf
+*.tgz
+*.tar.gz
+*.zip

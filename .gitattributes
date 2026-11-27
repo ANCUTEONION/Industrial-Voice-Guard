@@ -1,0 +1,29 @@
+# 跨平台行尾规范:文本文件在仓库内统一使用 LF
+* text=auto
+
+# 二进制文件(不进行行尾转换)
+*.mp3   binary
+*.wav   binary
+*.flac  binary
+*.ogg   binary
+*.m4a   binary
+*.aac   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.ico   binary
+*.pdf   binary
+*.pptx  binary
+*.docx  binary
+*.xlsx  binary
+*.zip   binary
+*.tgz   binary
+*.gz    binary
+*.safetensors binary
+*.pt    binary
+*.pth   binary
+*.bin   binary
+*.onnx  binary
+*.gguf  binary
+*.ckpt  binary
