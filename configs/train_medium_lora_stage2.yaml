@@ -1,0 +1,30 @@
+model_name_or_path: models/openai/whisper-medium
+adapter_name_or_path: outputs/models/whisper-medium-industrial-lora/checkpoint-3000
+train_manifest: voice_datasets/manifests/train_stage2_weighted.jsonl
+valid_manifest: voice_datasets/manifests/valid_industrial.jsonl
+output_dir: outputs/models/whisper-medium-industrial-lora-stage2
+language: Chinese
+task: transcribe
+max_steps: 7000
+learning_rate: 0.00005
+warmup_steps: 200
+per_device_train_batch_size: 4
+per_device_eval_batch_size: 4
+gradient_accumulation_steps: 4
+fp16: true
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
+target_modules:
+  - q_proj
+  - v_proj
+eval_steps: 250
+save_steps: 250
+logging_steps: 25
+preprocess_num_proc: 1
+preprocess_batch_size: 16
+dataloader_num_workers: 2
+preprocessed_cache_mode: lazy
+preprocessed_train_cache_dir: /tmp/sjc_asr_cache/whisper_medium_stage2_train
+preprocessed_valid_cache_dir: /tmp/sjc_asr_cache/whisper_medium_stage2_valid
+resume_from_checkpoint:

@@ -1,0 +1,5 @@
+model_name: medium
+language: zh
+device: cuda
+initial_prompt: "以下是ABB/贝加莱工业场景高频术语，转写时保持原始大小写和标准写法：ACOPOS D1、ACOPOS P3、ACOPOSmulti、ACOPOStrak、A工位、B工位、C工位、Error -1067186135、ParID、mcTCs坐标系、三环参数、导轨、小贝、小车、报警、编码器、编码器接口、设备温度、点动、自定义机械系统"
+terms_path: data/terms/industrial_terms.json

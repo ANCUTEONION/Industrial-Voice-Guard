@@ -1,0 +1,7 @@
+asr_backend: sensevoice
+
+sensevoice:
+  model: iic/SenseVoiceSmall
+  device: cpu
+  use_itn: true
+  language: auto

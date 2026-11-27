@@ -1,0 +1,54 @@
+# SenseVoice-Small single-GPU industrial fine-tuning config.
+# Target: 1x RTX 2080Ti 11GB. Uses a small fp32 token batch and
+# larger gradient accumulation to keep the effective batch close to the
+# original 2-GPU config while avoiding AMP/CTC NaNs.
+
+seed: 2026
+model: iic/SenseVoiceSmall
+hub: ms
+check_latest: false
+
+output_dir: outputs/models/funasr/sensevoice-industrial-finetune-single-gpu
+
+train_data_set_list: voice_datasets/manifests/funasr/sensevoice_train.jsonl
+valid_data_set_list: voice_datasets/manifests/funasr/sensevoice_valid.jsonl
+
+dataset_conf:
+  index_ds: IndexDSJsonlRankFull
+  IndexDSJsonl: IndexDSJsonlRankFull
+  shuffle: true
+  num_workers: 3
+  batch_sampler: EspnetStyleBatchSampler
+  batch_type: token
+  batch_size: 3000
+  data_split_num: 4
+  max_token_length: 2000
+  min_token_length: 0
+  max_source_length: 2000
+  min_source_length: 1
+  max_target_length: 220
+  min_target_length: 0
+  retry: 20
+
+train_conf:
+  max_epoch: 2
+  keep_nbest_models: 3
+  avg_nbest_model: 3
+  log_interval: 100
+  validate_interval: 5000
+  save_checkpoint_interval: 5000
+  avg_keep_nbest_models_type: loss
+  use_fp16: false
+  accum_grad: 20
+  grad_clip: 5
+  resume: true
+
+optim: adamw
+optim_conf:
+  lr: 2.0e-05
+scheduler: warmuplr
+scheduler_conf:
+  warmup_steps: 500
+
+lora_only: false
+lora_bias: none

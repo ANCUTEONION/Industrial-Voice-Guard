@@ -1,0 +1,56 @@
+seed: 2026
+
+paths:
+  output_dir: voice_datasets/manifests/funasr
+  reports_dir: voice_datasets/manifests/funasr/reports
+
+aishell1:
+  manifest: voice_datasets/manifests/aishell1_train_sampled.jsonl
+  target_count: 50000
+
+kespeech:
+  metadata_dir: voice_datasets/KeSpeech/Metadata
+  phase1_target_count: 50000
+  phase2_target_count: 58000
+  phase2_clean_ratio: 0.30
+  phase1_quotas:
+    Mandarin: 10940
+    Zhongyuan: 6875
+    Southwestern: 6875
+    Ji-Lu: 6042
+    Jiang-Huai: 6042
+    Lan-Yin: 5000
+    Jiao-Liao: 5000
+    Northeastern: 2169
+    Beijing: 1057
+  phase2_quotas:
+    Beijing: 1570
+    Ji-Lu: 8970
+    Jiang-Huai: 8970
+    Jiao-Liao: 7424
+    Lan-Yin: 7424
+    Northeastern: 3220
+    Southwestern: 10211
+    Zhongyuan: 10211
+
+industrial:
+  minimax_metadata: voice_datasets/industrial_voice/metadata.csv
+  minimax_audio_dir: voice_datasets/industrial_voice/wavs
+  tts_500_metadata: data/tts_500/metadata.csv
+  tts_500_audio_dir: data/tts_500/wavs
+  augmented_metadata: data/augmented/metadata.jsonl
+  text_disjoint_test_fraction: 0.2
+  text_disjoint_valid_fraction: 0.2
+
+split:
+  train: 0.7
+  valid: 0.2
+  test: 0.1
+
+training_sampling:
+  batch_size: 32
+  domain_mix:
+    general: 0.40
+    accent: 0.40
+    industrial_tts: 0.10
+    industrial_real_augmented: 0.10

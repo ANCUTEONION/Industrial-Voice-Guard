@@ -1,0 +1,18 @@
+speed_values:
+  - 0.9
+  - 1.1
+volume_values:
+  - 0.8
+  - 1.2
+resample_values:
+  - 8000
+  - 16000
+format_values:
+  - extension: flac
+    codec: flac
+    sample_rate: 16000
+noise:
+  enabled: false
+  noise_audio: data/noise/factory_noise.wav
+  speech_volume: 1.0
+  noise_volume: 0.25

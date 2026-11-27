@@ -1,0 +1,18 @@
+seed: 2026
+epochs: 2
+num_gpus: 2
+python: python
+manifest_dir: voice_datasets/manifests/funasr
+output_root: outputs/models/funasr
+
+models:
+  sensevoice:
+    enabled: true
+    model_id: iic/SenseVoiceSmall
+    lora_only: false
+    learning_rate: 0.00002
+  paraformer:
+    enabled: true
+    model_id: iic/speech_paraformer-large_asr_nat-zh-cn-16k-common-vocab8404-pytorch
+    lora_only: true
+    learning_rate: 0.0001

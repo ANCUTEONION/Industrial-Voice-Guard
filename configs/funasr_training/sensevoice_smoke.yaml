@@ -1,0 +1,58 @@
+# =============================================================================
+# SenseVoice-Small smoke test config (~3000 samples, ~3 min on RTX 2080Ti)
+# =============================================================================
+# Use: single GPU, tiny batch, explicit warmup — designed to run even when
+# other processes occupy GPU memory (~3-4 GB free is enough).
+# =============================================================================
+
+seed: 2026
+model: iic/SenseVoiceSmall
+hub: ms
+check_latest: false
+
+output_dir: outputs/models/funasr/sensevoice-smoke-test
+
+train_data_set_list: outputs/cache/funasr/sensevoice/smoke/manifests/train.jsonl
+valid_data_set_list: outputs/cache/funasr/sensevoice/smoke/manifests/valid.jsonl
+
+dataset_conf:
+  index_ds: IndexDSJsonlRankFull
+  IndexDSJsonl: IndexDSJsonlRankFull
+  shuffle: true
+  num_workers: 2
+  batch_sampler: EspnetStyleBatchSampler
+  batch_type: token
+  batch_size: 2000          # reduced from 3000 to fit busy GPUs
+  data_split_num: 4
+  max_token_length: 2000
+  min_token_length: 0
+  max_source_length: 2000
+  min_source_length: 1
+  max_target_length: 220
+  min_target_length: 0
+  retry: 20
+
+train_conf:
+  max_epoch: 1              # smoke: single epoch
+  keep_nbest_models: 1
+  avg_nbest_model: 1
+  log_interval: 10          # dense logging to watch NaN rate
+  validate_interval: 500    # validate mid-epoch
+  save_checkpoint_interval: 500
+  avg_keep_nbest_models_type: loss
+  use_fp16: false
+  accum_grad: 4             # reduced to lower memory peak
+  grad_clip: 5
+  resume: false
+
+# ★ Explicit warmup — the model default of 25000 exceeds total steps;
+#   500 warmup steps ensures LR ramps up during the first ~10% of training.
+optim: adamw
+optim_conf:
+  lr: 2.0e-05
+scheduler: warmuplr
+scheduler_conf:
+  warmup_steps: 500
+
+lora_only: false
+lora_bias: none

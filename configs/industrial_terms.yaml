@@ -1,0 +1,210 @@
+seed_terms:
+  # aliases are post-processing correction aliases, not ASR hotwords.
+  # ASR prompt/hotword generation only uses canonical terms plus explicit asr_hotwords.
+  alias_json: data/terms/industrial_seed_aliases.json
+  reviewed_candidates:
+    - data/terms/industrial_term_candidates_review.csv
+  sample_texts:
+    - sample_programs/人声样本/测试语音文本原稿.txt
+  manual_terms:
+    - canonical: ACOPOStrak
+      aliases: [AcOPOstrak, ACOPOS track, ACOPOS Trak, Akphos shock, Aquals Track, Aquus Track, 阿克珀斯trak]
+      category: product.motion.transport
+      priority: 5
+    - canonical: ACOPOSmulti
+      aliases: [AcOPOSmulti, AcOPOs multi, ACOPOS multi, Akphos Multi]
+      category: product.motion.drive
+      priority: 5
+    - canonical: ACOPOS P3
+      aliases: [AcOPOs P3, ACOPOSP3, ACOPOS B3, ACOPOS P三, Akphos B3]
+      category: product.motion.drive
+      priority: 5
+    - canonical: ACOPOS D1
+      aliases: [ACOPOSD1, D1驱动器]
+      asr_hotwords: [ACOPOSD1, D1驱动器]
+      category: product.motion.drive
+      priority: 5
+    - canonical: ParID
+      aliases: [Par id, par id, 帕ID, PIRID, PAROR ID, ParID参数, ParaID, Parld]
+      category: parameter
+      priority: 5
+    - canonical: ParID 381
+      aliases: [ParID381, Par ID 381, 参数ID381, 参数 ID 381, 帕ID381]
+      category: parameter
+      priority: 5
+    - canonical: mcTCs坐标系
+      aliases: [MC_TC, mcTCs, MZTCS, MCTCS, mcTCs做标示]
+      category: motion.coordinate
+      priority: 5
+    - canonical: 编码器
+      aliases: [电码器, 冰马器, 电码机]
+      category: component.encoder
+      priority: 5
+    - canonical: 编码器接口
+      aliases: [电码器接口, 冰马器接口, 电码机接口]
+      category: component.encoder
+      priority: 5
+    - canonical: 三环参数
+      aliases: []
+      category: motion.tuning
+      priority: 5
+    - canonical: 导轨
+      aliases: [倒轨, 鬼到, 倒鬼]
+      category: hardware.mechanical
+      priority: 5
+    - canonical: 供料靴
+      aliases: [供料穴, 供料学, 功料学, 公六学, 供料缺]
+      category: process.tablet
+      asr_prompt: false
+      priority: 5
+    - canonical: 供料靴底板
+      aliases: [供料靴底版, 供料缺底板, 公六学底板]
+      category: process.tablet
+      asr_prompt: false
+      priority: 5
+    - canonical: 铜质密封条
+      aliases: [铜制密封条, 同质密封条, 同字密封条, 同志密封条, 同正力封条]
+      category: hardware.sealing
+      asr_prompt: false
+      priority: 5
+    - canonical: 尼龙密封条
+      aliases: [尼龙密尝条, 泥龙密封条, 一龙密封条]
+      category: hardware.sealing
+      asr_prompt: false
+      priority: 5
+    - canonical: 压片机
+      aliases: [架片机, 鸭片机]
+      category: process.pharma
+      asr_prompt: false
+      priority: 4
+    - canonical: 包衣机
+      aliases: []
+      category: process.pharma
+      asr_prompt: false
+      priority: 4
+    - canonical: 进风量实际值
+      aliases: [进封量实际值, 进一封量, 实际继续使]
+      category: process.measurement
+      priority: 5
+    - canonical: 小贝
+      aliases: [小备, 少被, 小貝]
+      category: assistant.wakeup
+      priority: 5
+    - canonical: 小车
+      aliases: []
+      category: motion.transport
+      priority: 5
+    - canonical: A工位
+      aliases: [A跟位]
+      category: station
+      priority: 5
+    - canonical: B工位
+      aliases: [B跟位]
+      category: station
+      priority: 5
+    - canonical: C工位
+      aliases: [C跟位, 西工位, 大西工位, c工位]
+      category: station
+      priority: 5
+    - canonical: 设备温度
+      aliases: [設備溫度, 设备溫度]
+      category: monitoring.temperature
+      priority: 5
+    - canonical: 报警
+      aliases: [報警]
+      category: alarm
+      priority: 5
+    - canonical: Error -1067186135
+      aliases: [负1067186135, 付1067186135, 复1067186135, 报错1067186135, -1067186135]
+      category: alarm.error
+      safe_replace: false
+      priority: 5
+    - canonical: 点动
+      aliases: [點動]
+      category: motion.jog
+      priority: 4
+    - canonical: 自定义机械系统
+      aliases: [自電移機械系統, 自電以及系統]
+      category: motion.configuration
+      priority: 4
+
+sources:
+  - name: brhelp_sidebar
+    url: https://www.brhelp.cn/_sidebar.md
+    source: brhelp
+  - name: brhelp_motion
+    url: https://www.brhelp.cn/A02_产品_Motion/000A02_产品_Motion.md
+    source: brhelp
+  - name: brhelp_plc_io
+    url: https://www.brhelp.cn/A01_产品_控制系统PLC和IO/000A01_产品_控制系统PLC和IO.md
+    source: brhelp
+  - name: brhelp_mapp
+    url: https://www.brhelp.cn/B05_技术_mapp/000B05_技术_mapp.md
+    source: brhelp
+  - name: brhelp_motion_tech
+    url: https://www.brhelp.cn/B06_技术_运动控制/000B06_技术_运动控制.md
+    source: brhelp
+  - name: brhelp_communication
+    url: https://www.brhelp.cn/B08_技术_通信/000B08_技术_通信.md
+    source: brhelp
+  - name: brhelp_fault_codes
+    url: https://www.brhelp.cn/C03_故障码问题定位/-000C03_故障码问题定位.md
+    source: brhelp
+  - name: brhelp_acopos_alarm_1_999
+    url: https://www.brhelp.cn/C06_轴控报警代码/000轴控ACOPOS报警号%201%20-%20999.md
+    source: brhelp
+  - name: brhelp_acopos_alarm_4000_4999
+    url: https://www.brhelp.cn/C06_轴控报警代码/000轴控ACOPOS报警号%204000%20-%204999.md
+    source: brhelp
+  - name: brhelp_acopos_alarm_32000_32999
+    url: https://www.brhelp.cn/C06_轴控报警代码/000轴控ACOPOS报警号%2032000%20-%2032999.md
+    source: brhelp
+  - name: brhelp_acopos_alarm_64000_65535
+    url: https://www.brhelp.cn/C06_轴控报警代码/000轴控ACOPOS报警号%2064000%20-%2065535.md
+    source: brhelp
+  - name: brhelp_plcopen_alarm
+    url: https://www.brhelp.cn/C06_轴控报警代码/000轴控PLCopen报警号%2029200%20-%2029699.md
+    source: brhelp
+  - name: brhelp_common_parid
+    url: https://www.brhelp.cn/B06_技术_运动控制/035贝加莱同步电机常用ParID说明.md
+    source: brhelp
+  - name: brhelp_acopos_memo
+    url: https://www.brhelp.cn/B06_技术_运动控制/028BuR贝加莱ACOPOS备忘录.md
+    source: brhelp
+  - name: brhelp_acopos_d1_faq
+    url: https://www.brhelp.cn/A02_产品_Motion/038ACOPOS_D1_FAQ.md
+    source: brhelp
+  - name: brhelp_acopos_p3_setup
+    url: https://www.brhelp.cn/A02_产品_Motion/041ACOPOS%20P3硬件从零开始搭建测试说明.md
+    source: brhelp
+  - name: brhelp_communication_examples
+    url: https://www.brhelp.cn/B08_技术_通信/002使用modbus%20TCP，EthernetIP，Profibus，Profinet，CANOpen，OPC%20UA，modbus%20RTU，POWERLINK，TCPIP，UDP，Serial，IMA等协议，是否有参考例程？.md
+    source: brhelp
+  - name: gitee_sidebar
+    url: https://gitee.com/yzydeer/BuR-FAQ/raw/master/_sidebar.md
+    source: gitee
+  - name: gitee_motion
+    url: https://gitee.com/yzydeer/BuR-FAQ/raw/master/A02_%E4%BA%A7%E5%93%81_Motion/000A02_%E4%BA%A7%E5%93%81_Motion.md
+    source: gitee
+  - name: abb_drives
+    url: https://new.abb.com/drives
+    source: abb
+  - name: abb_glossary
+    url: https://global.abb/group/en/media/resources/glossary
+    source: abb
+  - name: br_products
+    url: https://www.br-automation.com/en/products/
+    source: br_automation
+  - name: br_automation_studio
+    url: https://www.br-automation.com/en/products/software/automation-studio/
+    source: br_automation
+  - name: br_mechatronic_systems
+    url: https://www.br-automation.com/en/products/mechatronic-systems/
+    source: br_automation
+
+outputs:
+  terms_jsonl: data/terms/industrial_terms.jsonl
+  aliases_json: data/terms/industrial_terms.json
+  lookup_aliases_json: data/terms/industrial_terms_lookup.json
+  tts_csv: voice_datasets/industrial_tts/tts_texts.csv
+  crawl_report: data/terms/industrial_terms_report.json

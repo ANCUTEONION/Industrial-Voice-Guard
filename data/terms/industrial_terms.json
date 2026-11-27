@@ -1,0 +1,402 @@
+{
+  "8BAC0125.000-1": [],
+  "8BVI0220HWS0": [],
+  "8BVP1650HC00.000": [],
+  "8BVP6150HC00.008-1": [],
+  "8EAC0122.003": [],
+  "8EI034HWS10.0100-1": [],
+  "8LSA54.EB045D700-3": [],
+  "8LSA84.R2022D100-3": [],
+  "ACOPOS 6D": [],
+  "ACOPOS D1": [
+    "ACOPOSD1",
+    "D1驱动器"
+  ],
+  "ACOPOS P3": [
+    "ACOPOS B3",
+    "ACOPOS P 3",
+    "ACOPOS P三",
+    "ACOPOSB3",
+    "Akphos B3"
+  ],
+  "ACOPOSinverter": [],
+  "ACOPOSmicro": [],
+  "ACOPOSmotor": [],
+  "ACOPOSmulti": [
+    "Akphos Multi",
+    "acoposmulti"
+  ],
+  "ACOPOStrak": [
+    "ACOPOS track",
+    "Akphos shock",
+    "Aquals Track",
+    "Aquus Track",
+    "acopostrak",
+    "阿克珀斯 trak",
+    "阿克珀斯trak"
+  ],
+  "Automation Runtime": [],
+  "Automation Studio": [],
+  "A工位": [
+    "A跟位"
+  ],
+  "B工位": [
+    "B跟位"
+  ],
+  "CANopen": [
+    "CANOpen",
+    "canopen"
+  ],
+  "C工位": [
+    "C跟位",
+    "c工位",
+    "大西工位",
+    "西工位"
+  ],
+  "Error -1067186135": [],
+  "Error -1070584297": [],
+  "Error -1073557480": [],
+  "Error 038": [
+    "038 AS报错"
+  ],
+  "Error 1000": [],
+  "Error 10000": [],
+  "Error 1002": [],
+  "Error 10036": [],
+  "Error 1012": [],
+  "Error 1034": [],
+  "Error 1178": [],
+  "Error 1622": [],
+  "Error 2000": [],
+  "Error 20260": [
+    "20260 mbERR_RESP_ERROR"
+  ],
+  "Error 20262": [],
+  "Error 25314": [],
+  "Error 260": [],
+  "Error 262": [],
+  "Error 267": [],
+  "Error 27309": [],
+  "Error 29200": [],
+  "Error 29206": [],
+  "Error 29207": [],
+  "Error 29209": [],
+  "Error 29216": [],
+  "Error 29217": [],
+  "Error 29230": [],
+  "Error 29247": [],
+  "Error 29261": [],
+  "Error 29265": [],
+  "Error 29294": [],
+  "Error 29498": [],
+  "Error 29499": [],
+  "Error 30023": [],
+  "Error 30257": [],
+  "Error 31201": [],
+  "Error 31221": [],
+  "Error 32000": [],
+  "Error 32011": [],
+  "Error 32013": [],
+  "Error 32014": [],
+  "Error 32029": [],
+  "Error 32037": [],
+  "Error 32131": [],
+  "Error 32144": [],
+  "Error 32189": [],
+  "Error 32230": [],
+  "Error 32274": [],
+  "Error 32280": [],
+  "Error 32397": [],
+  "Error 32651": [],
+  "Error 33000": [],
+  "Error 33058": [],
+  "Error 34021": [],
+  "Error 34201": [],
+  "Error 35000": [],
+  "Error 36000": [],
+  "Error 37000": [],
+  "Error 37501": [
+    "37501 SLCMDSRV_ERROR"
+  ],
+  "Error 38000": [],
+  "Error 39000": [],
+  "Error 39003": [],
+  "Error 4000": [],
+  "Error 4005": [],
+  "Error 4007": [
+    "4007LagErrorExceedLimit报错"
+  ],
+  "Error 41001": [],
+  "Error 41011": [],
+  "Error 41031": [],
+  "Error 41041": [],
+  "Error 41051": [],
+  "Error 438": [
+    "438A报错"
+  ],
+  "Error 4721": [],
+  "Error 5000": [],
+  "Error 5003": [],
+  "Error 5005": [],
+  "Error 6000": [],
+  "Error 6033": [],
+  "Error 6036": [],
+  "Error 6045": [],
+  "Error 6057": [],
+  "Error 6059": [],
+  "Error 64000": [],
+  "Error 64006": [],
+  "Error 6405": [],
+  "Error 6801": [],
+  "Error 7000": [],
+  "Error 7022": [],
+  "Error 7027": [],
+  "Error 7032": [],
+  "Error 7033": [],
+  "Error 7040": [],
+  "Error 7049": [],
+  "Error 7081": [],
+  "Error 720": [],
+  "Error 7211": [],
+  "Error 7218": [],
+  "Error 7222": [],
+  "Error 8000": [],
+  "Error 8258": [],
+  "Error 8566": [],
+  "Error 9000": [],
+  "Error 9009": [],
+  "Error 9013": [],
+  "Error 9030": [],
+  "Error 9040": [],
+  "Error 9090": [],
+  "Error 9206": [],
+  "Error 9300": [],
+  "Error 9499": [],
+  "Error 99858": [],
+  "EtherCAT": [
+    "ethercat"
+  ],
+  "Ethernet/IP": [
+    "Ethernet IP",
+    "EthernetIP"
+  ],
+  "mapp Technology": [],
+  "mapp View": [],
+  "mappFramework": [],
+  "mappMotion": [],
+  "mappmotion": [],
+  "mappServices": [],
+  "mappservices": [],
+  "mappView": [],
+  "mappview": [],
+  "MC_BR_AutCommand": [],
+  "MC_BR_AutControl": [],
+  "MC_BR_AutoCamDwell": [],
+  "MC_BR_BrakeControl": [],
+  "MC_BR_CamDwell": [],
+  "MC_BR_CamIn": [],
+  "MC_BR_CamTransition": [],
+  "MC_BR_CrossCutterControl": [],
+  "MC_BR_CyclicRead": [],
+  "MC_BR_DownloadCamProfileData": [],
+  "MC_BR_DownloadCamProfileObj": [],
+  "MC_BR_EventMoveAbsolute": [],
+  "MC_BR_EventMoveAdditive": [],
+  "MC_BR_EventMoveVelocity": [],
+  "MC_BR_JogLimitPosition": [],
+  "MC_BR_JogTargetPosition": [],
+  "MC_BR_JogVelocity": [],
+  "MC_BR_MechPosDeviationComp": [],
+  "MC_BR_MoveAbsoluteTriggStop": [],
+  "MC_BR_MoveAdditiveTriggStop": [],
+  "MC_BR_MoveCyclicVelocity": [],
+  "MC_BR_MoveVelocityTriggStop": [],
+  "MC_BR_ReadLoadSimInputData": [],
+  "MC_BR_ReadLoadSimTorque": [],
+  "MC_BR_RegMarkCapture001": [],
+  "MC_BR_RegMarkCapture002": [],
+  "MC_BR_SetupMotorPhasing": [],
+  "MC_BR_TorqueControl": [],
+  "MC_BR_VelocityControl": [],
+  "MC_BR_WriteLoadSimPosition": [],
+  "MC_BR_WriteLoadSimTorque": [],
+  "MC_BR_WriteLoadSimTwoEncPos": [],
+  "MC_BRAutControl": [],
+  "MC_CamIn": [],
+  "MC_CamOut": [],
+  "MC_GearIn": [],
+  "MC_GearInPos": [],
+  "MC_GearOut": [],
+  "MC_Halt": [],
+  "MC_HOME": [],
+  "MC_Home": [],
+  "MC_MoveAbsolute": [],
+  "MC_MoveAdditive": [],
+  "MC_MoveVelocity": [],
+  "MC_Phasing": [],
+  "MC_Power": [],
+  "MC_ReadActualTorque": [],
+  "MC_ReadAxisError_0": [],
+  "MC_ReadBoolParameter": [],
+  "MC_ReadParameter": [],
+  "MC_ReadStatus": [],
+  "MC_Reset": [],
+  "MC_reset": [],
+  "MC_Stop": [],
+  "MC_TorqueControl": [],
+  "MC_TouchProbe": [],
+  "MC_WriteBoolParameter": [],
+  "MC_WriteParameter": [],
+  "mcTCs坐标系": [
+    "MCTCS",
+    "MC_TC",
+    "MZTCS",
+    "mcTCs",
+    "mcTCs做标示"
+  ],
+  "ModbusRTU": [],
+  "ModbusTCP": [
+    "Modbus TCP",
+    "modbustcp"
+  ],
+  "MpAxisBasic": [],
+  "MpLink": [],
+  "MQTT": [
+    "mqtt"
+  ],
+  "OPC UA": [
+    "opcua"
+  ],
+  "ParID": [
+    "PARID",
+    "PAROR ID",
+    "PIRID",
+    "Par id",
+    "ParID参数",
+    "ParId",
+    "ParaID",
+    "par id",
+    "帕ID"
+  ],
+  "ParID 1209": [],
+  "ParID 214": [],
+  "ParID 380": [],
+  "ParID 381": [
+    "Par ID 381",
+    "ParID381",
+    "参数 ID 381",
+    "参数ID381",
+    "帕ID381"
+  ],
+  "ParID 390": [],
+  "ParID 5961": [
+    "Parld 5961"
+  ],
+  "ParID 80": [],
+  "PLCopen": [
+    "PLCOPEN",
+    "plcopen"
+  ],
+  "POWERLINK": [
+    "powerlink"
+  ],
+  "PROFIBUS DP": [
+    "profibusdp"
+  ],
+  "PROFINET": [
+    "Profinet"
+  ],
+  "PVI": [
+    "pvi"
+  ],
+  "TCP/IP": [
+    "TCPIP"
+  ],
+  "X20": [],
+  "X20BC00G3": [],
+  "X20BC80G3": [],
+  "X20CS1070": [],
+  "X20HB28G0": [],
+  "X20HB88G0": [],
+  "X20IF1043-1": [
+    "X20IF1043_1"
+  ],
+  "X20IF10G1-1": [],
+  "X20IF10G3-1": [],
+  "X67BCG321.L12": [],
+  "三环参数": [],
+  "供料靴": [
+    "供料学",
+    "供料穴",
+    "供料缺",
+    "公六学",
+    "功料学"
+  ],
+  "供料靴底板": [
+    "供料缺底板",
+    "供料靴底版",
+    "公六学底板"
+  ],
+  "包衣机": [],
+  "压片机": [
+    "架片机",
+    "鸭片机"
+  ],
+  "实际值": [
+    "十亿值",
+    "实机值"
+  ],
+  "导轨": [
+    "倒轨",
+    "倒鬼",
+    "道轨",
+    "鬼到"
+  ],
+  "小贝": [
+    "小备",
+    "小貝",
+    "少被"
+  ],
+  "小车": [],
+  "尼龙密封条": [
+    "一龙密封条",
+    "尼龙密尝条",
+    "泥龙密封条"
+  ],
+  "报警": [
+    "報警"
+  ],
+  "点动": [
+    "點動"
+  ],
+  "编码器": [
+    "冰马器",
+    "电码器",
+    "电码机"
+  ],
+  "编码器接口": [
+    "冰马器接口",
+    "电码器接口",
+    "电码机接口"
+  ],
+  "自定义机械系统": [
+    "自電以及系統",
+    "自電移機械系統"
+  ],
+  "设备温度": [
+    "設備溫度",
+    "设备溫度"
+  ],
+  "进风量实际值": [
+    "实际继续使",
+    "进一封量",
+    "进封量实际值"
+  ],
+  "铜质密封条": [
+    "同字密封条",
+    "同志密封条",
+    "同正力封条",
+    "同质密封条",
+    "铜制密封条"
+  ]
+}

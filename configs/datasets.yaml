@@ -1,0 +1,96 @@
+seed: 2026
+
+paths:
+  root: voice_datasets
+  manifests: voice_datasets/manifests
+  reports: voice_datasets/reports
+  processed_audio: voice_datasets/processed/wav_16k
+
+preprocess:
+  require_audio_exists: true
+  probe_audio: false
+  min_audio_seconds: 0.1
+  max_audio_seconds: 30.0
+  min_text_chars: 1
+  max_text_chars: 180
+  reject_report: voice_datasets/reports/rejected_items.jsonl
+
+aishell1:
+  enabled: true
+  download_url: https://www.openslr.org/resources/33/data_aishell.tgz
+  archive_path: voice_datasets/AISHELL-1/archives/data_aishell.tgz
+  extract_dir: voice_datasets/AISHELL-1
+  root: voice_datasets/AISHELL-1/data_aishell
+  transcript: voice_datasets/AISHELL-1/data_aishell/transcript/aishell_transcript_v0.8.txt
+  wav_root: voice_datasets/AISHELL-1/data_aishell/wav
+  train_split: train
+  valid_split: dev
+  test_split: test
+  train_sample_fraction: 0.5
+  source: aishell1
+  domain: general
+
+kespeech:
+  enabled: true
+  root: voice_datasets/KeSpeech
+  metadata: voice_datasets/KeSpeech/Metadata
+  # ── Phase 1 (朗读风格, 口音标签直读) ──
+  phase1_wav_scp: voice_datasets/KeSpeech/Metadata/phase1.wav.scp
+  phase1_text: voice_datasets/KeSpeech/Metadata/phase1.text
+  phase1_utt2subdialect: voice_datasets/KeSpeech/Metadata/phase1.utt2subdialect
+  # ── Phase 2 (自然口语, 子方言需通过 spk→city→subdialect 推导) ──
+  phase2_enabled: true
+  phase2_wav_scp: voice_datasets/KeSpeech/Metadata/phase2.wav.scp
+  phase2_text: voice_datasets/KeSpeech/Metadata/phase2.text
+  phase2_utt2env: voice_datasets/KeSpeech/Metadata/phase2.utt2env
+  # ── 派生链条 (Phase2 子方言推导 / 官方 test 推导) ──
+  utt2spk: voice_datasets/KeSpeech/Metadata/utt2spk
+  spk2city: voice_datasets/KeSpeech/Metadata/spk2city
+  city2subdialect: voice_datasets/KeSpeech/Metadata/city2subdialect
+  # ── 官方 ASR 任务划分 (dev / test 使用) ──
+  task_asr_dir: voice_datasets/KeSpeech/Tasks/ASR
+  # ── Phase 1 定额抽样 (从全量 metadata, 120K) ──
+  phase1_target_count: 120000
+  source: kespeech
+  domain: accent
+  quotas:
+    Mandarin: 26257
+    Zhongyuan: 16500
+    Southwestern: 16500
+    Ji-Lu: 14500
+    Jiang-Huai: 14500
+    Lan-Yin: 12000
+    Jiao-Liao: 12000
+    Northeastern: 5205
+    Beijing: 2538
+  # ── Phase 2 定额抽样 (仅 noisy, 40K) ──
+  phase2_target_count: 40000
+  phase2_noise_only: true
+  phase2_quotas:
+    Beijing: 1083
+    Ji-Lu: 6187
+    Jiang-Huai: 6187
+    Jiao-Liao: 5120
+    Lan-Yin: 5120
+    Northeastern: 2221
+    Southwestern: 7041
+    Zhongyuan: 7041
+
+industrial_tts:
+  enabled: true
+  root: voice_datasets/industrial_voice
+  audio_dir: voice_datasets/industrial_voice/wavs
+  metadata_csv: voice_datasets/industrial_voice/metadata.csv
+  valid_fraction: 0.1
+  test_fraction: 0.1
+  source: industrial_tts
+  domain: industrial
+
+combined:
+  train_output: voice_datasets/manifests/train.jsonl
+  valid_output: voice_datasets/manifests/valid.jsonl
+  test_output: voice_datasets/manifests/test.jsonl
+  valid_accent_output: voice_datasets/manifests/valid_accent.jsonl
+  valid_industrial_output: voice_datasets/manifests/valid_industrial.jsonl
+  test_accent_output: voice_datasets/manifests/test_accent.jsonl
+  test_industrial_output: voice_datasets/manifests/test_industrial.jsonl

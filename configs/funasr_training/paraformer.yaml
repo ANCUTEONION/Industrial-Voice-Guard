@@ -1,0 +1,55 @@
+seed: 2026
+model: iic/speech_paraformer-large_asr_nat-zh-cn-16k-common-vocab8404-pytorch
+hub: ms
+check_latest: false
+output_dir: outputs/models/funasr/paraformer-industrial-lora
+train_data_set_list: voice_datasets/manifests/funasr/paraformer_train.jsonl
+valid_data_set_list: voice_datasets/manifests/funasr/paraformer_valid.jsonl
+dataset_conf:
+  index_ds: IndexDSJsonlRankFull
+  IndexDSJsonl: IndexDSJsonlRankFull
+  shuffle: true
+  num_workers: 4
+  batch_sampler: DynamicBatchLocalShuffleSampler
+  batch_type: example
+  batch_size: 4
+  buffer_size: 500
+  max_token_length: 2048
+train_conf:
+  max_epoch: 2
+  keep_nbest_models: 3
+  avg_nbest_model: 3
+  log_interval: 100
+  validate_interval: 5000
+  save_checkpoint_interval: 5000
+  avg_keep_nbest_models_type: loss
+  use_fp16: false
+  accum_grad: 2
+  grad_clip: 5
+  resume: true
+  unused_parameters: true
+  find_unused_parameters: true
+optim_conf:
+  lr: 0.0001
+lora_only: true
+lora_bias: none
+scheduler_conf:
+  warmup_steps: 500
+encoder_conf:
+  lora_list:
+  - q
+  - k
+  - v
+  - o
+  lora_rank: 8
+  lora_alpha: 16
+  lora_dropout: 0.05
+decoder_conf:
+  lora_list:
+  - q
+  - k
+  - v
+  - o
+  lora_rank: 8
+  lora_alpha: 16
+  lora_dropout: 0.05
