@@ -80,9 +80,51 @@
 
 ### 工业 ASR 模型多维度对比
 
+在 **16,216 条统一测试集**（AISHELL-1 / KeSpeech / 自建工业语料按说话人与来源严格隔离）与 **344 条工业域专项测试集**上，对三条微调技术路线进行头对头实测对比：
+
+| 模型路线 | 参数量 / 体积 | 统一集 CER | 统一集 WER | 工业域 CER | 工业关键词召回 | 实时率 RTF | 综合定位 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |
+| **SenseVoice-Small（工业微调，主选）** | ~234M / ONNX 0.87 GB | **15.23%** | **4.43%** | **13.48%** | **68.75%**（统一集 69.88%） | 0.0819（实时链路 **0.031**） | 原生标点 + ITN，精度/速度/体积综合最优 |
+| **Paraformer-Large（工业 LoRA）** | ~220M / ~944 MB | 15.81% | 5.06% | 29.49% | ~36%（统一集 38.55%） | **0.0205** | 极致低延迟对照路线 |
+| **Whisper-Medium（工业 LoRA）** | 769M / CT2 ~750 MB | 16.07% | 14.58% | 20.51% | ~46%（统一集 47.34%） | 0.1863 | 多语种强鲁棒性兜底路线 |
+
+> **工程部署轻量化成果**：通过将推理框架由 PyTorch 替换为 `onnxruntime`（CPU 运行时 4.99 GB → 0.31 GB）并融合导出 ONNX 模型（3.49 GB → 0.87 GB），Windows 离线免安装包体积由 **8.86 GB 压减至 ONNX CPU 版 1.35 GB（缩减 85%，ZIP 压缩包 1.00 GB）与 ONNX GPU 版 3.55 GB（缩减 60%，ZIP 压缩包 2.90 GB）**，可在无 Python 环境、完全断网的工控机上双击即启。
+
 | 识别准确率与关键词召回对比 | 推理实时率（RTF）对比 |
 | :---: | :---: |
 | ![模型指标对比](docs/assets/fig_metrics.png) | ![RTF对比](docs/assets/fig_rtf.png) |
+
+---
+
+## 预编译免安装包与微调模型权重下载
+
+本 Git 仓库仅托管纯净源代码、配置与测试（< 5 MB）。预编译 Windows 免安装程序包与微调后的三套工业 ASR 模型权重通过外部大文件通道分发：
+
+### 1. Windows 离线免安装程序包（双击即启，无需 Python 环境）
+
+| 交付包 | 推理后端 | 解压 / 压缩体积 | GitHub Releases | Google Drive 镜像 |
+| :--- | :--- | :---: | :---: | :---: |
+| **Industrial-Voice-Guard ONNX CPU 轻量离线包（推荐体验）** | ONNX Runtime CPU + SenseVoice 工业微调（无 CUDA 依赖） | 1.35 GB / 1.00 GB | [GitHub Release v1.0.0](https://github.com/ANCUTEONION/Industrial-Voice-Guard/releases/tag/v1.0.0) | [Google Drive](https://drive.google.com/file/d/1enz1WUGzFeDdlb6eBn4wbGmOkPXkwO7b/view?usp=sharing) |
+| **Industrial-Voice-Guard ONNX GPU 加速离线包** | ONNX Runtime GPU + 内置 CUDA 运行时（含 CPU 备用启动） | 3.55 GB / 2.90 GB | — | [Google Drive](https://drive.google.com/file/d/1w1M6WkVeGb6qZcU_JKa07L-SWq5C0KNb/view?usp=sharing) |
+
+**官方发布包 SHA-256 校验和**：
+
+```text
+21e1dba38d93559d312162312b8a50a236916cce6bb0deaef60baeb98237a9f9  Industrial-Voice-Guard-v1.0.0-win64-onnx-cpu.zip
+3edc7ef53610ff37ba8e7da38c5c681a5ac3f8acbc24994209b1f1ffb74e12f3  Industrial-Voice-Guard-v1.0.0-win64-onnx-gpu.zip
+```
+
+> 使用方式：下载解压至不含中文与空格的本地路径 → 若无外部 PLC，先双击 `1_Start_Mock_PLC.bat` 启动内置虚拟 PLC → 再双击 `2_Start_Voice_Console*.bat` 启动主控制台即可完全离线体验（对接现场真机只需修改 `app/config/config.yaml` 中的 `opcua.endpoint`）。如需从源码重新构建免安装包，请参见 [`packaging/`](packaging/) 目录下的 PyInstaller 规格与组装脚本。
+
+### 2. 三套工业领域微调 ASR 模型权重
+
+| 模型权重 | 上游基座与原协议 | 权重形态 | 放置路径（相对于仓库根） | Google Drive 镜像 |
+| :--- | :--- | :--- | :--- | :---: |
+| **SenseVoice-Small 工业微调（推荐主选）** | `iic/SenseVoiceSmall` (Apache-2.0) | PyTorch Checkpoint / 导出 ONNX | `outputs/models/funasr/sensevoice-industrial-finetune/` | [Google Drive](https://drive.google.com/file/d/1aAbBq7WzMFzPDLwLLtFOoD3UGuFiU4J-/view?usp=sharing) |
+| **Paraformer-Large 工业 LoRA** | `iic/paraformer-large` (MIT) | LoRA / FunASR Checkpoint | `outputs/models/funasr/paraformer-industrial-lora/` | [Google Drive](https://drive.google.com/file/d/1vwWRCX8JOlR1xrjH4jrc3UZAdS3de2-z/view?usp=sharing) |
+| **Whisper-Medium 工业 LoRA** | `openai/whisper-medium` (MIT) | PEFT LoRA / CTranslate2 INT8 | `outputs/models/whisper-medium-industrial-lora-stage2/` | [Google Drive](https://drive.google.com/file/d/1ovLx12C9mVf1WgxfNelnY4kOVcFySdbm/view?usp=sharing) |
+
+> **权重合规声明**：上述三套衍生权重均严格遵循上游基座开源协议（Apache-2.0 / MIT）发布；因微调语料包含公开中文开源数据集（AISHELL-1、KeSpeech）与自建工业合成语料，权重仅供**学术研究、技术交流与非商业用途**，本分发不包含任何第三方原始音频数据集。
 
 ---
 
@@ -196,6 +238,7 @@ Industrial-Voice-Guard/
 │       ├── asr_server.py         # 独立 ASR Sidecar 服务（含 CUDA Kernel 实测降级）
 │       └── language_router.py    # 中英混合语音路由与整句回退策略
 ├── configs/                  # 训练、四段式管线、工业术语表与多后端配置
+├── packaging/                # Windows ONNX 免安装离线包 PyInstaller 规格与组装脚本
 ├── scripts/                  # 虚拟 PLC、控制台入口、训练/评测/ONNX/CT2 导出脚本
 ├── tests/                    # 90+ 自动化单元测试文件（覆盖安全闸门、协议、管线与评测）
 ├── docs/                     # 系统架构、OPC UA 协议规范与可视化展示素材
