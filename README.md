@@ -9,6 +9,7 @@
 [![Protocol](https://img.shields.io/badge/Protocol-OPC_UA-00897B.svg)](docs/opcua_protocol.md)
 [![Offline](https://img.shields.io/badge/Deployment-100%25_Offline-2E7D32.svg)](docs/architecture.md)
 [![CI](https://img.shields.io/badge/Tests-Pytest_CI-orange.svg)](.github/workflows/ci.yml)
+[![LINUX DO](https://img.shields.io/badge/Community-LINUX_DO-2D3748.svg)](https://linux.do/)
 
 ---
 
@@ -260,3 +261,9 @@ Industrial-Voice-Guard/
 ## AI 辅助开发声明
 
 本项目在架构设计、安全决策规则定义、测试验收与真机联调均由项目作者主导完成；开发过程中合理使用了 AI 编程助手辅助生成部分样板代码、单元测试用例与文档整理，所有 AI 辅助生成的代码均经过人工逐行审查、自动化单元测试回归与模拟/实机验证后方可合入。
+
+---
+
+## 社区交流与友情链接
+
+- 感谢并认可 [LINUX DO](https://linux.do/) 开源与技术交流社区，欢迎各位社区朋友体验项目、反馈问题与共同完善。
